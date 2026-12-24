@@ -10,3 +10,4 @@ site owns `docs.stravelakis.com`, each project's documentation appears at
 
 To add a project: publish its docs with GitHub Pages, **do not** give that
 repository its own custom domain, and add a link to it in `index.html` here.
+Also add its address to `sitemap.xml` (a hand-kept list; it does not update itself).
