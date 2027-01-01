@@ -33,7 +33,7 @@
 </tr>
 <tr>
 <td><code>GET /api/wheel-norms</code></td>
-<td><code>{ "n": &lt;shared results&gt;, "target": 1000 }</code></td>
+<td><code>{ "n": &lt;added results&gt;, "target": 1000 }</code></td>
 </tr>
 <tr>
 <td><code>POST /api/wheel-norms</code></td>
@@ -46,9 +46,10 @@
 <h2 id="the-iq-wheel-scale">The IQ Wheel scale</h2>
 <ul>
 <li><code>src/lib/wheel/scoring.ts</code> turns raw answers into an index from 55 to 145, centred on 100 with steps of 15. Both numbers are provisional choices, not population norms (<code>CALIBRATION_STATUS = "beta"</code>).</li>
-<li>Mini-game results show on the card of their matching area. They do not change the wheel drawing, the recommendations or what is shared.</li>
+<li>Mini-game results show on the card of their matching area. They do not change the wheel drawing, the recommendations or what is sent.</li>
+<li>Social sharing covers the site only: <code>ShareTool</code> always sends the front page address and is hidden on <code>/results</code>, <code>/dashboard</code> and <code>/take</code>. Results are download-only.</li>
 <li><code>NORM_CONTRIBUTION_ENDPOINT = ""</code> in <code>src/lib/wheel/config.ts</code> removes sharing from a build.</li>
-<li>Each result can be shared once per browser (<code>om.wheel.shared</code>).</li>
+<li>Each result can be added once per browser (<code>om.wheel.shared</code>).</li>
 </ul>
 <h2 id="tests-names-and-work-sets">Tests, names and work sets</h2>
 <ul>
@@ -96,7 +97,7 @@
 <blockquote>
 <p><strong>We are still developing it for accuracy.</strong> 100 is a starting point we chose, not the average of real people. Use it to compare your own areas with each other. It is not an IQ test result.</p>
 </blockquote>
-<p>You can help. After the check you may tick a box and press <strong>Share my 16 scores</strong>. At 1,000 shared results we can use real averages and see which areas score too high or too low. The people who share are volunteers, not a random sample, so even then it will not be a clinical IQ norm.</p>
+<p>You can help. After the check you may tick a box and press <strong>Add my scores to the average</strong>. Nothing is posted anywhere. At 1,000 added results we can use real averages and see which areas score too high or too low. The people who add theirs are volunteers, not a random sample, so even then it will not be a clinical IQ norm.</p>
 <h2 id="what-stays-private-and-what-can-be-sent">What stays private and what can be sent</h2>
 <ul>
 <li><strong>Test answers and results:</strong> stay in your browser. They are never sent.</li>
@@ -156,7 +157,7 @@ No. The fonts are served from the site itself, and there are no cookies or analy
 <em>What you should see:</em> the slices fill up with your numbers.</li>
 </ol>
 <p><strong>It is a beta.</strong> That means it works, but we are still making it accurate. Today the number 100 is our own starting point, like a ruler whose marks are still being checked. Do not take it as your IQ.</p>
-<p><strong>You can help fix the ruler.</strong> Tick the box and press <strong>Share my 16 scores</strong>. Only those numbers are sent, with no name. If you do nothing, nothing is sent.</p>
+<p><strong>You can help fix the ruler.</strong> Tick the box and press <strong>Add my scores to the average</strong>. Only those numbers are sent, with no name and no date. If you do nothing, nothing is sent.</p>
 <h2 id="common-hiccups">Common hiccups</h2>
 <details><summary>I switched from my phone to my laptop and my results disappeared!</summary>
 That is normal. Each browser keeps its own private notebook. Download the PDF or JSON file if you want a copy somewhere else.
@@ -597,7 +598,7 @@ Press <strong>Need help now?</strong> (on a phone: <strong>Help</strong>) at the
 <h2 id="4-privacy--storage-guarantees">4. Privacy &amp; storage guarantees</h2>
 <ul>
 <li><strong>Answers are never sent:</strong> there is no account, no email login and nothing on our side that receives test answers or results.</li>
-<li><strong>One opt-in exception:</strong> the IQ Wheel sharing button (section 9). Off by default.</li>
+<li><strong>One opt-in exception:</strong> the IQ Wheel “Add my scores to the average” button (section 9). Off by default.</li>
 <li><strong>Browser <code>localStorage</code> only:</strong> Answers, unfinished progress, saved results and the first-time consent checkboxes live under <code>om.*</code> keys on the visitor’s own device.</li>
 <li><strong>Self-hosted fonts:</strong> All variable WOFF2 fonts load from <code>public/fonts/</code> with zero requests to Google Fonts or any CDN.</li>
 <li><strong>Client-side exports:</strong> Four formats are built locally in <code>src/lib/export.ts</code> — Evaluation PDF, Raw PDF, CSV and JSON (<code>openmind.result.v1</code>).</li>
@@ -633,8 +634,8 @@ Press <strong>Need help now?</strong> (on a phone: <strong>Help</strong>) at the
 <p>The wheel (<code>/wheel</code>) shows 8 areas with two scores each: <strong>Capacity</strong> (knowing) and <strong>Practice</strong> (using it). It takes about 2 minutes. Five mini-games (<code>/games</code>) show their own score beside the matching area; they do not change the wheel itself.</p>
 <ul>
 <li><strong>Today it is an estimate.</strong> 100 is a starting point we chose, with steps of 15. It is not the average of real people, and the wheel is not an IQ test like WAIS, WISC or Raven’s. Compare your own areas with each other, not yourself with others.</li>
-<li><strong>How it improves.</strong> Visitors can choose to share their 16 scores. At 1,000 shared results we can replace the starting point with the real average and spread of our visitors, and see which areas score too high or too low. They are volunteers, not a random sample of the population, so even then it will not be a clinical IQ norm.</li>
-<li><strong>What sharing sends.</strong> Only the wheel version and 8 pairs of numbers, only after ticking a box and pressing a button. The counter adds them to running totals and does not keep them separately. No answers, name, email or IP address are stored. Shared numbers cannot be taken back, because they are mixed into the totals.</li>
+<li><strong>How it improves.</strong> Visitors can choose to add their 16 scores to the average. At 1,000 added results we can replace the starting point with the real average and spread of our visitors, and see which areas score too high or too low. They are volunteers, not a random sample of the population, so even then it will not be a clinical IQ norm.</li>
+<li><strong>What that sends.</strong> Only the wheel version and 8 pairs of numbers, only after ticking a box and pressing a button. The counter adds them to running totals and does not keep them separately. No answers, name, email, IP address, date or time are stored. Added numbers cannot be taken back, because they are mixed into the totals.</li>
 </ul>
 <h2 id="10-crisis-notice--support">10. Crisis notice &amp; support</h2>
 <p>Any positive response to a flagged crisis item triggers an immediate support notice with emergency and free helpline numbers (<code>112</code>, <code>10306</code> / <code>1018</code> in Greece — noting local call charges may apply to <code>1018</code>, UK, US and <code>findahelpline.com</code>).</p>
